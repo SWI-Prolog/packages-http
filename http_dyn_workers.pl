@@ -110,7 +110,7 @@ create_scheduler :-
 
 http_scheduler :-
     get_time(Now),
-    http_scheduler(_{ waiting:0,
+    http_scheduler(#{ waiting:0,
                       time:Now
                     }).
 
@@ -166,7 +166,7 @@ reschedule(update_load_avg, State0, State) :-
     update_load_avg(_{}, State0, State, _).
 
 update_load_avg(_Dict, State, State, Load) :-
-    _{stamp:Last, load:Load} :< State.get(load),
+    #{stamp:Last, load:Load} :< State.get(load),
     get_time(Now),
     Now - Last < 10.
 update_load_avg(Dict, State0, State, Load) :-
@@ -175,11 +175,11 @@ update_load_avg(Dict, State0, State, Load) :-
     aggregate_all(sum(CPU), worker_cpu(Port, CPU), CPU1),
     get_time(Now),
     (   LoadDict = State1.get(load),
-        _{stamp:Last, cpu:LastCPU} :< LoadDict
+        #{stamp:Last, cpu:LastCPU} :< LoadDict
     ->  Load0 is (CPU1-LastCPU)/(Now-Last),
         smooth_load(LoadDict, Load0, Load),
-        State = State1.put(load, _{stamp:Now, cpu:CPU1, load:Load})
-    ;   State = State1.put(load, _{stamp:Now, cpu:CPU1}),
+        State = State1.put(load, #{stamp:Now, cpu:CPU1, load:Load})
+    ;   State = State1.put(load, #{stamp:Now, cpu:CPU1}),
         Load = 0
     ).
 update_load_avg(_, _, _, 0).

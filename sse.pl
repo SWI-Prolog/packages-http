@@ -73,7 +73,7 @@ worker pool is not blocked:
 events(_Request) :-
     sse_open,
     between(1, infinite, Min),
-        sse_send(_{event: minute, data: Min}),
+        sse_send(#{event: minute, data: Min}),
         sleep(60),
         fail.
 ```

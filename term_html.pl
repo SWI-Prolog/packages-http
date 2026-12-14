@@ -168,12 +168,12 @@ compound(List, Options) -->
       ;   List = [_|_]                              % May have unbound tail
       ),
       !,
-      arg_options(Options, _{priority:999}, ArgOptions)
+      arg_options(Options, #{priority:999}, ArgOptions)
     },
     list(List, ArgOptions).
 compound({X}, Options) -->
     !,
-    { arg_options(Options, _{priority:1200}, ArgOptions) },
+    { arg_options(Options, #{priority:1200}, ArgOptions) },
     emit(span(class('pl-curl'), [ '{', \any(X, ArgOptions), '}' ]), Options).
 compound(OpTerm, Options) -->
     { compound_name_arity(OpTerm, Name, 1),
@@ -192,7 +192,7 @@ compound(OpTerm, Options) -->
 compound(Compound, Options) -->
     { compound_name_arity(Compound, Name, Arity),
       quote_atomic(Name, S, Options.put(embrace, never)),
-      arg_options(Options, _{priority:999}, ArgOptions),
+      arg_options(Options, #{priority:999}, ArgOptions),
       extra_classes(Compound, Classes, Attrs, Options)
     },
     emit(span([ class(['pl-compound','pl-adaptive'|Classes]),

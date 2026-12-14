@@ -816,10 +816,10 @@ test(digest_uri) :-
 :- begin_tests(http_escaping).
 
 test(sse_data, S == "data: a\ndata: b\ndata: c\n\n") :-
-    with_output_to(string(S), sse_send(current_output, _{data:"a\rb\r\nc"})).
+    with_output_to(string(S), sse_send(current_output, #{data:"a\rb\r\nc"})).
 test(sse_event, error(domain_error(sse_single_line(event), _))) :-
     with_output_to(string(_),
-                   sse_send(current_output, _{event:"a\ndata: x", data:"y"})).
+                   sse_send(current_output, #{event:"a\ndata: x", data:"y"})).
 test(cdata, error(domain_error(cdata, _))) :-
     print_html_string(script([], ['x="</script >"'])).
 test(cdata, error(domain_error(cdata, _))) :-

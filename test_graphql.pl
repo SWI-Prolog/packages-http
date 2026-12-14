@@ -44,7 +44,7 @@ test_graphql :-
 :- begin_tests(graphql_round_trip).
 
 test(round_trip) :-
-    Var = [_{key:"string"}, true, variable("foo")],
+    Var = [#{key:"string"}, true, variable("foo")],
     Doc = {| graphql(Var) ||
              query($foo: [some_type!]!) {
                  spam(field: [<Var>, true, false, null])

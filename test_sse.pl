@@ -31,15 +31,15 @@ test(atom, Frame == "data: hello\n\n") :-
     with_output_to(string(Frame), sse_send(hello)).
 test(dict_data, Frame == "data: hello\n\n") :-
     with_output_to(string(Frame),
-                   sse_send(_{data: "hello"})).
+                   sse_send(#{data: "hello"})).
 test(dict_event_data,
      Frame == "event: tick\ndata: 1\n\n") :-
     with_output_to(string(Frame),
-                   sse_send(_{event: tick, data: 1})).
+                   sse_send(#{event: tick, data: 1})).
 test(dict_all_fields,
      Frame == "event: tick\nid: 42\nretry: 5000\ndata: hello\n\n") :-
     with_output_to(string(Frame),
-                   sse_send(_{event: tick, id: 42,
+                   sse_send(#{event: tick, id: 42,
                               retry: 5, data: "hello"})).
 test(multiline_lf,
      Frame == "data: a\ndata: b\ndata: c\n\n") :-
@@ -56,28 +56,28 @@ test(trailing_newline_stripped,
 test(data_list,
      Frame == "data: one\ndata: two\n\n") :-
     with_output_to(string(Frame),
-                   sse_send(_{data: ["one", "two"]})).
+                   sse_send(#{data: ["one", "two"]})).
 test(empty_data,
      Frame == "data:\n\n") :-
     with_output_to(string(Frame),
-                   sse_send(_{data: ""})).
+                   sse_send(#{data: ""})).
 test(comment_only,
      Frame == ": heartbeat\n\n") :-
     with_output_to(string(Frame),
-                   sse_send(_{comment: "heartbeat"})).
+                   sse_send(#{comment: "heartbeat"})).
 test(comment_helper,
      Frame == ": ping\n\n") :-
     with_output_to(string(Frame), sse_comment("ping")).
 test(list_of_events,
      Frame == "event: a\ndata: 1\n\nevent: b\ndata: 2\n\n") :-
     with_output_to(string(Frame),
-                   sse_send([ _{event: a, data: 1},
-                              _{event: b, data: 2}
+                   sse_send([ #{event: a, data: 1},
+                              #{event: b, data: 2}
                             ])).
 test(unknown_key_rejected,
      [error(domain_error(sse_event_key, weird))]) :-
     with_output_to(string(_),
-                   sse_send(_{weird: 1, data: 2})).
+                   sse_send(#{weird: 1, data: 2})).
 test(empty_dict_rejected,
      [error(domain_error(sse_event, _))]) :-
     with_output_to(string(_),
@@ -85,7 +85,7 @@ test(empty_dict_rejected,
 test(bad_retry_rejected,
      [error(domain_error(retry, -1))]) :-
     with_output_to(string(_),
-                   sse_send(_{retry: -1, data: x})).
+                   sse_send(#{retry: -1, data: x})).
 test(open_no_cors) :-
     setting(http:cors, Save),
     setup_call_cleanup(
@@ -116,9 +116,9 @@ test(open_cors_wildcard) :-
 
 sse_events_handler(_Request) :-
     sse_open([ headers(['X-Test'-yes]) ]),
-    sse_send(_{event: start, data: "ready"}),
-    sse_send(_{event: tick, id: 1, data: "alpha"}),
-    sse_send(_{event: tick, id: 2, data: "line one\nline two"}),
+    sse_send(#{event: start, data: "ready"}),
+    sse_send(#{event: tick, id: 1, data: "alpha"}),
+    sse_send(#{event: tick, id: 2, data: "line one\nline two"}),
     sse_comment("bye").
 
 test(round_trip,

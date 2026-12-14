@@ -446,7 +446,7 @@ copy_stream(Out, In, Header, From, To) :-
 %      - unavailable(WhyHtml)
 
 http_status_reply(Status, Out, Options) :-
-    _{header:HdrExtra, context:Context, code:Code, method:Method} :< Options,
+    #{header:HdrExtra, context:Context, code:Code, method:Method} :< Options,
     http_status_reply(Status, Out, HdrExtra, Context, [method(Method)], Code).
 
 http_status_reply(Status, Out, HdrExtra, Code) :-
@@ -459,7 +459,7 @@ http_status_reply(Status, Out, HdrExtra, Context, Request, Code) :-
     option(method(Method), Request, get),
     parsed_accept(Request, Accept),
     status_reply_flush(Status, Out,
-                       _{ context: Context,
+                       #{ context: Context,
                           method:  Method,
                           code:    Code,
                           accept:  Accept,
@@ -1393,7 +1393,7 @@ http_reply_header(Out, What, HdrExtra) :-
 %   @see http_status_reply/4 formulates the not-200-ok HTTP replies.
 
 reply_header(Data, Dict) -->
-    { _{header:HdrExtra, code:Code} :< Dict },
+    { #{header:HdrExtra, code:Code} :< Dict },
     reply_header(Data, HdrExtra, Code).
 
 reply_header(string(String), HdrExtra, Code) -->

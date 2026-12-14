@@ -157,7 +157,7 @@ http_open_websocket(URL, WebSocket, Options) :-
               | Options1
               ]),
     (   Status == 101,
-        sec_websocket_accept(_{key:Key}, AcceptedKey)
+        sec_websocket_accept(#{key:Key}, AcceptedKey)
     ->  ws_client_options(Selected, WsOptions0),
         ws_size_options(Options, WsOptions0, WsOptions),
         stream_pair(In,  Read, Write),      % Old API: In and Out
@@ -313,7 +313,7 @@ request_websocket_info(Request, Info) :-
     connection_contains_upgrade(Connection),
     option(sec_websocket_key(ClientKey), Request),
     option(sec_websocket_version(Version), Request),
-    Info0 = _{key:ClientKey, version:Version},
+    Info0 = #{key:ClientKey, version:Version},
     add_option(origin,                   Request, origin,       Info0, Info1),
     add_option(sec_websocket_protocol,   Request, subprotocols, Info1, Info2),
     add_option(sec_websocket_extensions, Request, extensions,   Info2, Info).
@@ -413,13 +413,13 @@ text_functor(prolog).
 write_message_data(Stream, Message) :-
     is_dict(Message),
     !,
-    (   _{code:Code, data:Data} :< Message
+    (   #{code:Code, data:Data} :< Message
     ->  write_message_data(Stream, close(Code, Data))
-    ;   _{format:prolog, data:Data} :< Message
+    ;   #{format:prolog, data:Data} :< Message
     ->  format(Stream, '~k .~n', [Data])
-    ;   _{format:json, data:Data} :< Message
+    ;   #{format:json, data:Data} :< Message
     ->  json_write_dict(Stream, Data)
-    ;   _{data:Data} :< Message
+    ;   #{data:Data} :< Message
     ->  format(Stream, '~w', Data)
     ;   true
     ).

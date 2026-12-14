@@ -137,7 +137,7 @@ hub_create(HubName, Hub, Options) :-
     message_queue_create(BroadcastQueue),
     Hub = hub{name:HubName,
               read_timeout:ReadTimeout,
-              queues:_{wait:WaitQueue,
+              queues: #{wait:WaitQueue,
                        ready:ReadyQueue,
                        event:EventQueue,
                        broadcast:BroadcastQueue
@@ -371,7 +371,7 @@ read_message(Hub) :-
         websocket(HubName, WS, _, _, Id)
     ->  (   Message.get(opcode) == close
         ->  close_client(WS, Message)
-        ;   Event = Message.put(_{client:Id, hub:HubName}),
+        ;   Event = Message.put(#{client:Id, hub:HubName}),
             debug(hub(event), 'Event: ~p', [Event]),
             thread_send_message(Queues.event, Event),
             (   Message.get(opcode) == close

@@ -585,7 +585,7 @@ http_enough_workers(Queue, Why, Peer) :-
     (   enough(Size, Why)
     ->  debug(http(scheduler), '~D in queue; ok', [Size])
     ;   current_server(Port, _, _, Queue, _, _),
-        Data = _{ port:Port,
+        Data = #{ port:Port,
                   reason:Why,
                   peer:Peer,
                   waiting:Size,
