@@ -201,6 +201,7 @@ default_bad_request_error(existence_error(http_parameter, _), _).
 default_bad_request_error(type_error(_, _), http_parameter(_)).
 default_bad_request_error(syntax_error(http_request_line(_)), _).
 default_bad_request_error(syntax_error(http_request(_)), _).
+default_bad_request_error(syntax_error(illegal_uri_query), _).
 default_bad_request_error(syntax_error(_), in_http_request).
 default_bad_request_error(domain_error(_, _), in_http_request).
 
