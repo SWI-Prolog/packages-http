@@ -1097,12 +1097,12 @@ extend(G0, Extra, G) :-
 %
 %   @throws http_reply(not_modified)
 %   @throws http_reply(file(MimeType, Path))
+%   @throws existence_error(http_location, Location) if the file does
+%   not exist.  This is mapped to a 404 reply.
 
 http_reply_file(File, Options, Request) :-
     http_safe_file(File, Options),
-    absolute_file_name(File, Path,
-                       [ access(read)
-                       ]),
+    reply_file_path(File, Request, Path),
     (   option(cache(true), Options, true)
     ->  (   memberchk(if_modified_since(Since), Request),
             time_file(Path, Time),
@@ -1137,6 +1137,27 @@ http_reply_file(File, Options, Request) :-
     ),
     option(headers(Headers), Options, []),
     throw(http_reply(Reply, Headers)).
+
+%   reply_file_path(+File, +Request, -Path) is det.
+%
+%   Path is the absolute path of the existing file File.
+%
+%   @error existence_error(http_location, Location), which is mapped
+%   to a 404 reply, if File does not exist.
+
+reply_file_path(File, _Request, Path) :-
+    absolute_file_name(File, Path,
+                       [ access(exist),
+                         file_errors(fail)
+                       ]),
+    !,
+    absolute_file_name(Path, _, [access(read)]).
+reply_file_path(File, Request, _) :-
+    (   memberchk(path(Location), Request)
+    ->  true
+    ;   Location = File
+    ),
+    existence_error(http_location, Location).
 
 accepts_encoding(Request, Enc) :-
     memberchk(accept_encoding(Accept), Request),
