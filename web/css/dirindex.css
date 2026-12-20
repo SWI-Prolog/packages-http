@@ -1,4 +1,8 @@
 /* CSS for SWI-Prolog HTTPD directory indices
+
+   Colours are written as light-dark(Light, Dark).  The dark colours are
+   only used if the page opts in to dark mode using the CSS color-scheme
+   property, e.g., :root { color-scheme: light dark; }
 */
 
 table.dirindex th.name
@@ -6,11 +10,11 @@ table.dirindex th.name
 }
 
 table.dirindex tr.dirindex_header
-{ background-color: #b0ffb0;
+{ background-color: light-dark(#b0ffb0, #1e4620);
 }
 
 table.dirindex tr.odd
-{ background-color: #d0d0d0;
+{ background-color: light-dark(#d0d0d0, #30353e);
 }
 
 table.dirindex th.modified, th.size
@@ -21,4 +25,11 @@ table.dirindex td.modified, td.size
 { text-align: right;
   padding-left: 10px;
   font-family: monospace;
+}
+
+/* The icons are dark line drawings.  Give them a light outline in dark
+   mode, so they remain visible. */
+
+table.dirindex td.icon img
+{ filter: drop-shadow(0 0 1px light-dark(transparent, #ffffff));
 }
