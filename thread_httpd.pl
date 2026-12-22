@@ -472,7 +472,7 @@ accept_server(Goal, Initiator, Options) :-
     retract(current_server(_Port, _, Thread, Queue, _Scheme, _StartTime)),
     close_pending_accepts(Queue),
     close_server_socket(Options),
-    thread_send_message(Stopper, http_stopped).
+    thread_send_message(Stopper, http_stopped(Thread)).
 
 accept_server2(Goal, Initiator, Options) :-
     thread_send_message(Initiator, server_started),
@@ -556,11 +556,12 @@ http_stop_server(Port, _Options) :-
     debug(http(stop), 'Signalling HTTP server thread ~p to stop', [Thread]),
     thread_self(Stopper),
     thread_signal(Thread, throw(http_stop(Stopper))),
-    (   thread_get_message(Stopper, http_stopped, [timeout(0.1)])
+    (   thread_get_message(Stopper, http_stopped(Thread), [timeout(0.1)])
     ->  true
     ;   catch(connect(localhost:Port), _, true)
     ),
     thread_join(Thread, _0Status),
+    ignore(thread_get_message(Stopper, http_stopped(Thread), [timeout(0)])),
     debug(http(stop), 'Joined HTTP server thread ~p (~p)', [Thread, _0Status]),
     message_queue_destroy(Queue).
 

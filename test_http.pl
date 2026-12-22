@@ -917,6 +917,20 @@ test(stop_in_schedule_hook) :-
     thread_join(C1),
     thread_join(C2).
 
+% Without an alert signal (`swipl --sigalert=0`), http_stop_server/2
+% must wake the accept thread by connecting.  The http_stopped
+% message of the first stop must not make the second stop skip this.
+
+test(stop_without_alert_signal) :-
+    setup_call_cleanup(
+        prolog_alert_signal(Old, 0),
+        forall(between(1, 2, _),
+               ( http_server(http_dispatch,
+                             [ silent(true), port(localhost:Port) ]),
+                 call_with_time_limit(10, http_stop_server(Port, []))
+               )),
+        prolog_alert_signal(_, Old)).
+
 :- dynamic
     block_handler/1,
     block_scheduler/1.
