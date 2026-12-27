@@ -561,6 +561,7 @@ proxy_request_uri(unix_socket(_), Parts, RequestURI) :-
 proxy_request_uri(_, Parts, RequestURI) :-
     parts_uri(Parts, RequestURI).
 
+:- if(current_predicate(unix_domain_socket/1)).
 http:http_connection_over_proxy(unix_socket(Path), _, _,
                                 StreamPair, Options, Options) :-
     !,
@@ -572,6 +573,7 @@ http:http_connection_over_proxy(unix_socket(Path), _, _,
     tcp_connect(Socket, Path),
     tcp_open_socket(Socket, In, Out),
     stream_pair(StreamPair, In, Out).
+:- endif.
 http:http_connection_over_proxy(direct, _, Host:Port,
                                 StreamPair, Options, Options) :-
     !,
