@@ -921,7 +921,8 @@ test(stop_in_schedule_hook) :-
 % must wake the accept thread by connecting.  The http_stopped
 % message of the first stop must not make the second stop skip this.
 
-test(stop_without_alert_signal) :-
+test(stop_without_alert_signal,
+     condition(current_predicate(prolog_alert_signal/2))) :-
     setup_call_cleanup(
         prolog_alert_signal(Old, 0),
         forall(between(1, 2, _),
